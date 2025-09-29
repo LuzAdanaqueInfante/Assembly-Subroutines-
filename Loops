@@ -1,0 +1,82 @@
+#Test some assembly subroutines 
+
+#Example 1
+#s0 = a, s1 = m
+#s2 = f, s3 = g, s4 = h
+BNE s0, s1, L1
+ADD s2, s3, s4
+L1:
+SUB s0, s1, s4
+
+#Example 2
+#s0 = a, s1 = m
+#s2 = f, s3 = g, s4 = h
+BNE s0, s1, L1
+ADD s2, s3, s4
+j L2
+L1:
+SUB s0, s1, s4
+L2:
+
+#Example 3
+#s0 = sim, s1 = am
+case1:
+ADDI t0,zero, 1
+BNE s0, t0, case2
+ADDI s1,zero,20
+j done
+case2:
+ADDI t0,zero, 2
+BNE s0, t0, case3
+ADDI s1,zero,40
+j done
+RISC V Assembly Code
+case3:
+ADDI t0,zero, 3
+BNE s0, t0, def
+ADDI s1,zero,60
+j done
+def:
+ADD s1,zero,zero
+done:
+
+#Example 4
+#s0 = pow, s1 = x
+ADDI s0,zero,1
+ADDI s1,zero,zero
+ADDI t0,zero,128
+while:
+BEQ s0,t0,done
+SLLI s0,s0,1
+ADDI s1,s1,1
+J while
+done:
+
+#Example 5
+#s0 = i, s1 = sum
+ADDI s1,zero,0
+ADDI s0,zero,0
+ADDI t0,zero,10
+for:
+BGE s0,t0,done
+ADD s1,s1,s0
+ADDI s0,t0,1
+J for
+done:
+
+#Example 6
+#s0 = scores base address, s1 = i
+ADDI s1,zero,0
+ADDI t2,zero,200
+for:
+BGE s1,t2,done
+SLLI t0,s1,2
+ADD t0,t0,s0
+LW t1, 0(t0)
+ADDI t1,t1,10
+SW t1, 0(t0)
+ADDI s1,s1,1
+J fo
+done:
+
+
